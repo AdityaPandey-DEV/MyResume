@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { profile } from '@/data/profile';
+import { Motion } from '@/components/Motion';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -25,12 +26,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="brand">{profile.name}</Link>
             <nav aria-label="Main">
               <Link href="/#work">Work</Link>
+              <Link href="/#journey">Journey</Link>
               <Link href="/#dsa">DSA</Link>
               <Link href="/#about">About</Link>
               <a href={profile.resume} target="_blank" rel="noopener" className="btn btn-small">Resume (PDF)</a>
             </nav>
           </div>
         </header>
+        <Motion />
         <main id="main">{children}</main>
         <footer className="site-footer">
           <div className="wrap footer-row">

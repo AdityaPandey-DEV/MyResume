@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { profile, leetcode, education, skills, certifications, achievements } from '@/data/profile';
 import { projects } from '@/data/projects';
+import { timeline, pillars } from '@/data/timeline';
+import { Timeline } from '@/components/Timeline';
+import { CountUp } from '@/components/CountUp';
+import { RotatingWord } from '@/components/RotatingWord';
 
 export default function Home() {
   const [featured, ...rest] = projects;
@@ -8,29 +12,44 @@ export default function Home() {
   return (
     <>
       <section className="wrap hero">
-        <img className="avatar" src="/avatar.jpg" alt={`Illustrated portrait of ${profile.name}`} width={112} height={112} />
-        <p className="eyebrow">{profile.status}</p>
-        <h1>
-          {profile.name}
-          <span className="role">{profile.role}</span>
-        </h1>
-        <p className="lead">{profile.intro}</p>
-        <div className="actions">
-          <a className="btn" href={profile.resume} target="_blank" rel="noopener">Download resume</a>
-          <a className="btn btn-ghost" href={`mailto:${profile.email}`}>Email me</a>
-          <a className="btn btn-ghost" href={profile.links.github}>GitHub</a>
+        <div className="hero-text">
+          <p className="eyebrow">{profile.status}</p>
+          <h1>
+            {profile.name}
+            <span className="role">I build <RotatingWord words={['web products', 'AI features', 'fast solutions in C++']} /></span>
+          </h1>
+          <p className="lead">{profile.intro}</p>
+          <div className="actions">
+            <a className="btn" href={profile.resume} target="_blank" rel="noopener">Download resume</a>
+            <a className="btn btn-ghost" href={`mailto:${profile.email}`}>Email me</a>
+            <a className="btn btn-ghost" href={profile.links.github}>GitHub</a>
+          </div>
         </div>
-        <ul className="proof" aria-label="Highlights">
-          <li><strong>{leetcode.solved}</strong> LeetCode problems solved</li>
-          <li><strong>{leetcode.contestRating}</strong> contest rating, top {leetcode.topPercent}%</li>
-          <li><strong>777</strong> commits on CampusFleet</li>
-        </ul>
+        <div className="hero-art" aria-hidden>
+          <div className="halo" />
+          <img className="avatar" src="/avatar.jpg" alt="" width={300} height={300} />
+          <span className="float f1">&lt;/&gt; Next.js</span>
+          <span className="float f2">✦ Gemini</span>
+          <span className="float f3">⚡ {leetcode.contestRating} rating</span>
+        </div>
+      </section>
+
+      <section className="wrap pillars" aria-label="What I do">
+        {pillars.map((p, i) => (
+          <a key={p.kind} href={p.href} className={`pillar k-${p.kind}`} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+            <span className="pillar-kind">{p.kind.toUpperCase()}</span>
+            <h2>{p.title}</h2>
+            <p>{p.text}</p>
+            <strong>{p.proof}</strong>
+          </a>
+        ))}
       </section>
 
       <section id="work" className="wrap section">
-        <h2>Work</h2>
+        <p className="section-kicker">01 · Work</p>
+        <h2>Things I have built</h2>
 
-        <article className="feature">
+        <article className="feature" data-reveal>
           <Link href={`/projects/${featured.slug}/`} className="feature-media" aria-label={`${featured.name} case study`}>
             {featured.cover && <img src={featured.cover.src} alt={featured.cover.alt} />}
           </Link>
@@ -50,7 +69,7 @@ export default function Home() {
 
         <div className="grid">
           {rest.map((p) => (
-            <article key={p.slug} className="card">
+            <article key={p.slug} className="card" data-reveal>
               {p.cover ? (
                 <Link href={`/projects/${p.slug}/`} className="card-media" aria-label={`${p.name} case study`}>
                   <img src={p.cover.src} alt={p.cover.alt} />
@@ -72,15 +91,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="journey" className="wrap section">
+        <p className="section-kicker">02 · Journey</p>
+        <h2>From first commit to final year</h2>
+        <p className="muted">Scroll down: the line fills as you go. Filter to see only web, AI or DSA.</p>
+        <Timeline items={timeline} />
+      </section>
+
       <section id="dsa" className="wrap section">
+        <p className="section-kicker">03 · DSA</p>
         <h2>DSA and competitive programming</h2>
         <p className="muted">From my LeetCode profile, {leetcode.asOf}. I solve in C++.</p>
         <div className="stats">
-          <div><strong>{leetcode.solved}</strong><span>problems solved</span></div>
-          <div><strong>{leetcode.contestRating}</strong><span>contest rating</span></div>
-          <div><strong>Top {leetcode.topPercent}%</strong><span>globally, {leetcode.contests} contests</span></div>
+          <div data-reveal><strong><CountUp to={leetcode.solved} /></strong><span>problems solved</span></div>
+          <div data-reveal><strong><CountUp to={leetcode.contestRating} /></strong><span>contest rating</span></div>
+          <div data-reveal><strong>Top <CountUp to={leetcode.topPercent} decimals={2} />%</strong><span>globally, {leetcode.contests} contests</span></div>
         </div>
-        <div className="bar" role="img" aria-label={`${leetcode.easy} easy, ${leetcode.medium} medium, ${leetcode.hard} hard`}>
+        <div className="bar" data-reveal role="img" aria-label={`${leetcode.easy} easy, ${leetcode.medium} medium, ${leetcode.hard} hard`}>
           <span className="easy" style={{ flex: leetcode.easy }} />
           <span className="medium" style={{ flex: leetcode.medium }} />
           <span className="hard" style={{ flex: leetcode.hard }} />
@@ -98,6 +125,7 @@ export default function Home() {
 
       <section id="about" className="wrap section about">
         <div>
+          <p className="section-kicker">04 · About</p>
           <h2>About</h2>
           <p>
             I like building products for problems I see around me. CampusFleet started because our college buses ran on
