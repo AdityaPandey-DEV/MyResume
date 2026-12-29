@@ -26,12 +26,6 @@ export const timeline: Milestone[] = [
   },
   {
     date: '2025',
-    kind: 'dsa',
-    title: 'Infosys HackWithInfy: top performer',
-    text: 'National coding contest. Shortlisted for the L2 interview round.',
-  },
-  {
-    date: '2025',
     kind: 'life',
     title: 'Secretary, Robotics Club',
     text: 'Run workshops and inter-college competitions for 50+ members.',
@@ -62,6 +56,12 @@ export const timeline: Milestone[] = [
     kind: 'dsa',
     title: 'First LeetCode contest',
     text: 'Weekly Contest 492, starting rating 1477. Earned every monthly challenge badge from March to September.',
+  },
+  {
+    date: 'May 2026',
+    kind: 'dsa',
+    title: 'Infosys HackWithInfy: top performer',
+    text: 'National coding contest. Shortlisted for the L2 interview round.',
   },
   {
     date: '2026',

@@ -56,7 +56,7 @@ export const certifications = [
 ];
 
 export const achievements = [
-  'Infosys HackWithInfy 2025: top performer in the national coding contest, shortlisted for the L2 interview',
+  'Infosys HackWithInfy (May 2026): top performer in the national coding contest, shortlisted for the L2 interview',
   'Smart India Hackathon 2026: finalist team (AI-driven institutional analytics and counselling system)',
   'Secretary, Robotics Club, GEHU (2025 – present): run workshops and inter-college competitions for 50+ members',
   'UniExamPrep: started and maintain an open archive of previous-year papers and notes for Graphic Era students',
