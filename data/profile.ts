@@ -31,13 +31,13 @@ export const leetcode = {
 export const education = [
   {
     school: 'Graphic Era Hill University, Bhimtal',
-    degree: 'B.Tech, Computer Science and Engineering',
+    degree: 'B.Tech, Computer Science and Engineering · CGPA 7.64 (Sem 6 SGPA 8.09)',
     years: '2023 – 2027',
   },
   {
     school: 'Nirmala Convent Sr. Sec. School, Haldwani',
-    degree: 'Class XII, PCM with Computer Science',
-    years: '2023',
+    degree: 'Class XII (CBSE), 76.50% · Class X (CBSE), 78.33%',
+    years: '2021 – 2023',
   },
 ];
 
@@ -53,4 +53,11 @@ export const certifications = [
   { name: 'Data Structures and Algorithms', issuer: 'UC San Diego' },
   { name: 'Object Oriented Programming', issuer: 'University of London' },
   { name: 'Meta Full-Stack Developer', issuer: 'Meta' },
+];
+
+export const achievements = [
+  'Infosys HackWithInfy 2025: top performer in the national coding contest, shortlisted for the L2 interview',
+  'Smart India Hackathon 2026: finalist team (AI-driven institutional analytics and counselling system)',
+  'Secretary, Robotics Club, GEHU (2025 – present): run workshops and inter-college competitions for 50+ members',
+  'UniExamPrep: started and maintain an open archive of previous-year papers and notes for Graphic Era students',
 ];

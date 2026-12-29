@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { profile, leetcode, education, skills, certifications } from '@/data/profile';
+import { profile, leetcode, education, skills, certifications, achievements } from '@/data/profile';
 import { projects } from '@/data/projects';
 
 export default function Home() {
@@ -111,6 +111,10 @@ export default function Home() {
             {education.map((e) => (
               <li key={e.school}><strong>{e.school}</strong><br />{e.degree} · {e.years}</li>
             ))}
+          </ul>
+          <h3>Achievements</h3>
+          <ul className="plain">
+            {achievements.map((a) => <li key={a}>{a}</li>)}
           </ul>
           <h3>Certifications</h3>
           <ul className="plain">
