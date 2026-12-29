@@ -1,109 +1,46 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import './globals.css'
-import '@fortawesome/fontawesome-free/css/all.min.css'
-import { Providers } from './providers'
-
-const inter = Inter({ subsets: ['latin'] })
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { profile } from '@/data/profile';
+import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://adityapandeydev.vercel.app'),
-  title: {
-    default: 'Aditya Pandey | Full Stack Developer & Software Engineer',
-    template: '%s | Aditya Pandey',
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-    interactiveWidget: 'resizes-content', // CRITICAL: Ensures 100dvh reacts to keyboard
-  },
-  description: 'Portfolio of Aditya Pandey, a B.Tech CSE student and Full Stack Developer specializing in AI, Web Development, and Software Engineering. Explore projects, skills, and career insights.',
-  keywords: [
-    'aditya', 'adityapandey', 'pandeyaditya', 'pandeyji', 'pandey',
-    'aditya pande', 'aditya pande dev', 'tech', 'software engineer',
-    'full stack developer', 'web developer', 'AI engineer', 'react developer',
-    'next.js developer', 'portfolio'
-  ],
-  authors: [{ name: 'Aditya Pandey', url: 'https://adityapandeydev.vercel.app' }],
-  creator: 'Aditya Pandey',
-  publisher: 'Aditya Pandey',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  alternates: {
-    canonical: 'https://adityapandeydev.vercel.app',
-  },
+  title: `${profile.name} · ${profile.role}`,
+  description: profile.intro,
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://adityapandeydev.vercel.app',
-    title: 'Aditya Pandey | Full Stack Developer',
-    description: 'Portfolio of Aditya Pandey - Full Stack Developer & AI Enthusiast.',
-    siteName: 'Aditya Pandey Portfolio',
+    title: `${profile.name} · ${profile.role}`,
+    description: profile.intro,
+    images: ['/projects/campusfleet/cover.jpg'],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Aditya Pandey | Full Stack Developer',
-    description: 'Explore the portfolio of Aditya Pandey, utilizing AI and modern web tech.',
-    creator: '@adityapandey',
-    images: ['/opengraph-image'], // Point to dynamic image
-  },
-  verification: {
-    google: 'UR_Y_1at0EsezO21DXKn0x9NwST0G1mKMjh4fm1Qxdc',
-  },
-}
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Aditya Pandey Portfolio',
-    alternateName: ['Aditya Pandey Dev', 'Aditya Pandey'],
-    url: 'https://adityapandeydev.vercel.app',
-  }
-
-  const personJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Aditya Pandey',
-    url: 'https://adityapandeydev.vercel.app',
-    jobTitle: 'Full Stack Developer',
-    sameAs: [
-      'https://linkedin.com/in/adityapandeydev', // Adjust if known
-      'https://github.com/AdityaPandey-DEV',
-    ],
-  }
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-      </head>
-      <body className={inter.className}>
-        <Providers>{children}</Providers>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <header className="site-header">
+          <div className="wrap header-row">
+            <Link href="/" className="brand">{profile.name}</Link>
+            <nav aria-label="Main">
+              <Link href="/#work">Work</Link>
+              <Link href="/#dsa">DSA</Link>
+              <Link href="/#about">About</Link>
+              <a href={profile.resume} target="_blank" rel="noopener" className="btn btn-small">Resume (PDF)</a>
+            </nav>
+          </div>
+        </header>
+        <main id="main">{children}</main>
+        <footer className="site-footer">
+          <div className="wrap footer-row">
+            <span>© {new Date().getFullYear()} {profile.name}</span>
+            <span>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.links.github}>GitHub</a> ·{' '}
+              <a href={profile.links.linkedin}>LinkedIn</a> · <a href={profile.links.leetcode}>LeetCode</a>
+            </span>
+          </div>
+        </footer>
       </body>
     </html>
-  )
+  );
 }
-
