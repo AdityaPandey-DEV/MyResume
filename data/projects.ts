@@ -138,8 +138,11 @@ export const projects: Project[] = [
       { label: 'Topics / patterns', value: '17 / 17' },
       { label: 'Repeat AI cost', value: '₹0' },
     ],
-    links: [{ label: 'Code', href: 'https://github.com/AdityaPandey-DEV/CP-Progress-Sync' }],
-    cover: null,
+    links: [
+      { label: 'Live app', href: 'https://adityapandey-cp.vercel.app' },
+      { label: 'Code', href: 'https://github.com/AdityaPandey-DEV/CP-Progress-Sync' },
+    ],
+    cover: { src: '/projects/cp-revision/home.png', alt: 'CP Revision dashboard with 632 solved problems, filters and the Two Sum problem' },
     problem:
       'I had hundreds of solved problems but forgot the idea behind them by interview time. Reading old code does not tell you why it works.',
     role: 'Solo project. I wrote the app and the sync scripts that pull my solutions from LeetCode and Codeforces.',
@@ -162,7 +165,9 @@ export const projects: Project[] = [
         text: 'If MongoDB is not configured, the app falls back to bundled seed data, so anyone can clone it and run it.',
       },
     ],
-    media: [],
+    media: [
+      { type: 'image', src: '/projects/cp-revision/home.png', alt: 'CP Revision dashboard in continuous feed mode', caption: 'Continuous feed with filters by topic, pattern and difficulty' },
+    ],
     next: 'Spaced-repetition scheduling based on my flashcard ratings.',
   },
 ];
