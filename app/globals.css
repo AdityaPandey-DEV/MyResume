@@ -73,6 +73,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero { padding-top: 88px; padding-bottom: 64px; }
 .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
 .hero h1 { margin-top: 16px; }
+.avatar { width: 112px; height: 112px; border-radius: 50%; margin-bottom: 20px; display: block; }
 .role { display: block; color: var(--muted); font-weight: 500; font-size: 0.55em; margin-top: 8px; }
 .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
 .proof { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--muted); }

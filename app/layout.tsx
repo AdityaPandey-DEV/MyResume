@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${profile.name} · ${profile.role}`,
     description: profile.intro,
-    images: ['/projects/campusfleet/cover.jpg'],
+    images: ['/projects/campusfleet/thumb.jpg'],
   },
+  icons: { icon: '/avatar.jpg', apple: '/avatar.jpg' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

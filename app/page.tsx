@@ -8,6 +8,7 @@ export default function Home() {
   return (
     <>
       <section className="wrap hero">
+        <img className="avatar" src="/avatar.jpg" alt={`Illustrated portrait of ${profile.name}`} width={112} height={112} />
         <p className="eyebrow">{profile.status}</p>
         <h1>
           {profile.name}

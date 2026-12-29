@@ -39,7 +39,7 @@ export const projects: Project[] = [
       { label: 'Live app', href: 'https://campusfleet.vercel.app', note: 'needs a college login, so watch the video below' },
       { label: 'Code', href: 'https://github.com/CampusFleet/platform' },
     ],
-    cover: { src: '/projects/campusfleet/cover.jpg', alt: 'CampusFleet transport manager console listing today’s trips with bus, driver and conductor' },
+    cover: { src: '/projects/campusfleet/thumb.jpg', alt: 'CampusFleet: book a seat, track the bus live, board with a rotating QR pass or Face ID' },
     problem:
       'College buses at Graphic Era ran on paper lists. Students did not know which bus had a seat or when it would arrive, and staff could not tell who actually boarded. Anyone could show a screenshot of someone else’s pass.',
     role:
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       { label: 'Live site', href: 'https://funprintingstore.vercel.app' },
       { label: 'Code', href: 'https://github.com/FunPrinting/FunPrinting-Web' },
     ],
-    cover: { src: '/projects/funprinting/home.png', alt: 'FunPrinting home page: print your documents without the queue' },
+    cover: { src: '/projects/funprinting/thumb.jpg', alt: 'FunPrinting: upload files, pick a shop and pay, the shop prints it instantly' },
     problem:
       'Before exams, students queue for a long time at campus print shops, and shops lose orders because they cannot handle files sent over WhatsApp.',
     role:
@@ -128,47 +128,52 @@ export const projects: Project[] = [
   },
   {
     slug: 'cp-revision',
-    name: 'CP Revision Hub',
-    tagline: 'AI explanations for my own 630+ LeetCode and Codeforces solutions',
+    name: 'CP Revision',
+    tagline: 'Spaced-repetition revision for my 636 solved LeetCode and Codeforces problems',
     summary:
-      'A revision app over every problem I have solved. For each one it shows my C++ solution and an AI explanation with the key idea, hints, pitfalls and complexity.',
-    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini API', 'Groq API'],
+      'An installable app that brings each problem I have solved back right before I would forget it. I recall the approach first, then check it against my own code. Works offline on my phone.',
+    stack: ['Next.js', 'TypeScript', 'PWA', 'Service worker', 'Gemini API'],
     facts: [
-      { label: 'Problems', value: '630+' },
-      { label: 'Topics / patterns', value: '17 / 17' },
-      { label: 'Repeat AI cost', value: '₹0' },
+      { label: 'Problems', value: '636' },
+      { label: 'With my code', value: '580' },
+      { label: 'Server or database', value: 'None' },
     ],
     links: [
-      { label: 'Live app', href: 'https://adityapandey-cp.vercel.app' },
+      { label: 'Live app', href: 'https://adityapandey-cp.vercel.app', note: 'open on your phone and install it' },
       { label: 'Code', href: 'https://github.com/AdityaPandey-DEV/CP-Progress-Sync' },
     ],
-    cover: { src: '/projects/cp-revision/home.png', alt: 'CP Revision dashboard with 632 solved problems, filters and the Two Sum problem' },
+    cover: { src: '/projects/cp-revision/thumb.jpg', alt: 'CP Revision: recall first, check against my own code, rate it and it comes back on time' },
     problem:
-      'I had hundreds of solved problems but forgot the idea behind them by interview time. Reading old code does not tell you why it works.',
-    role: 'Solo project. I wrote the app and the sync scripts that pull my solutions from LeetCode and Codeforces.',
+      'I had solved 600+ problems but forgot most of them by interview time. Re-reading old code does not help much; you remember a solution by trying to recall it, at growing gaps.',
+    role: 'Solo project. I rewrote it from scratch after the first version turned out to have the same 17 generic explanations copied across every problem.',
     built: [
-      { title: 'Three study modes', text: 'A continuous feed, a split view with a problem list, and flashcards where I rate myself as mastered, reviewing or hard.' },
-      { title: 'Filters', text: 'By 17 topics, 17 patterns (sliding window, monotonic stack and so on), difficulty and platform.' },
-      { title: 'Notes and bookmarks', text: 'My own notes per problem, saved to MongoDB.' },
+      { title: 'A daily queue', text: 'Problems that are due, plus 10 new ones a day (adjustable). Forgotten ones come back at the end of the session.' },
+      { title: 'Recall before reveal', text: 'Topic tags stay hidden because a tag like “Sliding Window” gives the answer away. Up to three hints, then the key idea, steps, complexity and my code.' },
+      { title: 'Search and filters', text: 'By name or number, difficulty, platform, real LeetCode topic tags and my review status. Filters live in the URL.' },
+      { title: 'Works on my phone offline', text: 'Installable PWA. A service worker caches the app and every problem I open, or all 636 with one button.' },
     ],
     decisions: [
       {
-        title: 'Generate once, cache forever',
-        text: 'An explanation does not change, so it is generated the first time someone opens a problem and saved in MongoDB. Every later view is a database read, which keeps the app on free API tiers.',
+        title: 'My repo is the source of truth',
+        text: 'A build script reads the leetcode/ and codeforces/ folders that LeetHub syncs, so a new solution shows up after the next push. Topic tags come from LeetCode’s API and are saved in the repo, not guessed.',
       },
       {
-        title: 'Two AI providers',
-        text: 'Gemini is the main model and Groq (Llama 3.3) is the fallback when Gemini hits its rate limit, so revision does not stop the night before a contest.',
+        title: 'Spaced repetition I can test',
+        text: 'A simplified SM-2 (the algorithm behind Anki): Forgot resets the gap to 1 day, Good multiplies it by an ease factor, Easy and Hard adjust it. It is a pure function with 8 unit tests.',
       },
       {
-        title: 'Works without a database',
-        text: 'If MongoDB is not configured, the app falls back to bundled seed data, so anyone can clone it and run it.',
+        title: 'AI drafts, labelled until I check them',
+        text: 'Gemini writes a first draft from the statement and my own code, ahead of time. The app shows “AI draft, not checked yet” until I rewrite it in my words and import my notes back into the repo.',
+      },
+      {
+        title: 'No server, so nothing to attack',
+        text: 'Progress stays in the browser with backup export and import; on import the newer review of each problem wins. The first version had open write APIs that let any visitor change my progress.',
       },
     ],
     media: [
-      { type: 'image', src: '/projects/cp-revision/home.png', alt: 'CP Revision dashboard in continuous feed mode', caption: 'Continuous feed with filters by topic, pattern and difficulty' },
+      { type: 'image', src: '/projects/cp-revision/thumb.jpg', alt: 'Problem list on desktop and a review card on a phone', caption: 'Problem list and a review card on a phone' },
     ],
-    next: 'Spaced-repetition scheduling based on my flashcard ratings.',
+    next: 'Sync progress between devices with a small login, and a weekly report of the topics I forget most.',
   },
 ];
 
